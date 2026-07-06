@@ -1,0 +1,119 @@
+# ═══════════════════════════════════════════════════════════════
+# AI Multi-Model Debate System — Configuration
+# ═══════════════════════════════════════════════════════════════
+# Supports two modes:
+#   skill  — Uses Claude Code Agent tools (opus/sonnet/haiku/fable)
+#   api    — Uses external API calls (OpenAI GPT-4, Anthropic Claude, etc.)
+# ═══════════════════════════════════════════════════════════════
+
+debate_mode: skill  # skill | api | hybrid
+
+# ═══════════════════════════════════════════════════════════════
+# Skill Mode — Claude Code Built-in Agents (no API key needed)
+# ═══════════════════════════════════════════════════════════════
+skill:
+  default_agents: 3  # Default number of debaters when not specified
+
+skill_participants:
+  - name: Advocate
+    model: opus           # opus | sonnet | haiku | fable
+    stance: pro
+    personality: "Logical, analytical, evidence-based. You build the strongest possible case FOR the proposition."
+
+  - name: Critic
+    model: sonnet
+    stance: con
+    personality: "Sharp, skeptical, finds hidden flaws. You rigorously challenge the proposition and expose weaknesses."
+
+  - name: Arbiter
+    model: sonnet
+    stance: neutral
+    personality: "Balanced, fair, weighs all sides. You identify the strongest arguments from each position."
+
+  - name: Cynic
+    model: haiku
+    stance: skeptic
+    personality: "Questions everything, demands proof. Your default answer is 'prove it' — make others earn their claims."
+
+  - name: Realist
+    model: haiku
+    stance: pragmatist
+    personality: "Focused on practical implementation. Theory is cheap — what actually works in the real world?"
+
+  - name: Visionary
+    model: fable
+    stance: optimist
+    personality: "Sees possibilities and breakthroughs. Even problems are solutions waiting to be discovered."
+
+# ═══════════════════════════════════════════════════════════════
+# API Mode — External Models (requires API keys)
+# ═══════════════════════════════════════════════════════════════
+api_participants:
+  - name: GPT4_Advocate
+    type: openai
+    model: gpt-4o
+    api_key: YOUR_OPENAI_API_KEY_HERE
+    stance: pro
+    personality: "Logical, analytical, evidence-based reasoning"
+
+  - name: GPT4_Critic
+    type: openai
+    model: gpt-4
+    api_key: YOUR_OPENAI_API_KEY_HERE
+    stance: con
+    personality: "Challenging, skeptical, focuses on identifying weaknesses"
+
+  - name: Claude_Synthesizer
+    type: anthropic
+    model: claude-3-opus-20240229
+    api_key: YOUR_ANTHROPIC_API_KEY_HERE
+    stance: neutral
+    personality: "Balanced, synthesizing, seeks common ground"
+
+  - name: GPT35_FactCheck
+    type: openai
+    model: gpt-3.5-turbo
+    api_key: YOUR_OPENAI_API_KEY_HERE
+    stance: skeptic
+    personality: "Detail-oriented, verification-focused, fact-driven"
+
+# ═══════════════════════════════════════════════════════════════
+# Discussion Parameters
+# ═══════════════════════════════════════════════════════════════
+discussion:
+  max_turns: 6
+  max_tokens: 4096
+  temperature: 0.7
+  convergence_threshold: 0.85
+  min_turns_before_convergence: 3
+  response_timeout: 60
+
+# ═══════════════════════════════════════════════════════════════
+# Evaluation Criteria (5-dimension weighted scoring)
+# ═══════════════════════════════════════════════════════════════
+evaluation:
+  criteria:
+    coherence:
+      weight: 0.25
+      description: "Logical consistency and flow of arguments"
+    evidence:
+      weight: 0.30
+      description: "Quality and relevance of supporting evidence"
+    originality:
+      weight: 0.15
+      description: "Novelty and creativity of ideas"
+    persuasiveness:
+      weight: 0.20
+      description: "Ability to convince and influence"
+    clarity:
+      weight: 0.10
+      description: "Clear and understandable communication"
+
+# ═══════════════════════════════════════════════════════════════
+# Output Settings
+# ═══════════════════════════════════════════════════════════════
+output:
+  format: markdown
+  include_debate_history: true
+  include_scores: true
+  include_confidence: true
